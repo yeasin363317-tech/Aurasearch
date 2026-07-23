@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuraSearch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <div class="bg-field" aria-hidden="true"></div>
+
+  <button class="sidebar-toggle" id="sidebarToggle" aria-label="Open panel">
+    <span></span><span></span><span></span>
+  </button>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">Aura<span>Search</span></div>
+
+    <nav class="sidebar-tabs">
+      <button class="tab-btn active" data-tab="settings">সেটিংস</button>
+      <button class="tab-btn" data-tab="blocklist">ব্লক লিস্ট</button>
+      <button class="tab-btn" data-tab="history">হিস্ট্রি</button>
+    </nav>
+
+    <section class="tab-panel active" id="panel-settings">
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">অ্যাডাল্ট ফিল্টার</div>
+          <div class="toggle-sub">৩-লেভেল কন্টেন্ট প্রোটেকশন</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="adultFilterToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">অ্যাডব্লকার</div>
+          <div class="toggle-sub" id="adDomainCount">লোড হচ্ছে...</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="adblockToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="stat-line" id="pagesIndexedLine">ইনডেক্স করা পেজ: —</div>
+    </section>
+
+    <section class="tab-panel" id="panel-blocklist">
+      <form id="blockForm" class="inline-form">
+        <input type="text" id="blockDomainInput" placeholder="domain.com" autocomplete="off">
+        <button type="submit">ব্লক করুন</button>
+      </form>
+      <ul class="list-items" id="blockedList"></ul>
+    </section>
+
+    <section class="tab-panel" id="panel-history">
+      <button class="ghost-btn" id="clearHistoryBtn">হিস্ট্রি মুছুন</button>
+      <ul class="list-items" id="historyList"></ul>
+    </section>
+  </aside>
+
+  <main class="main">
+    <div class="hero">
+      <h1 class="logo">Aura<span class="logo-accent">Search</span></h1>
+      <p class="tagline">আপনার নিজস্ব ব্রাউজার + সার্চ ইঞ্জিন — লোকাল, প্রাইভেট, নিয়ন্ত্রণযোগ্য।</p>
+
+      <form id="searchForm" class="search-form">
+        <div class="search-ring">
+          <input type="text" id="searchInput" class="search-input"
+                 placeholder="খুঁজুন বা URL লিখুন..." autocomplete="off" autofocus>
+          <button type="submit" class="search-btn" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </div>
+      </form>
+
+      <div class="crawl-row">
+        <span>নতুন URL ইনডেক্স করতে চান?</span>
+        <button id="crawlModeBtn" type="button">Crawl মোড: <span id="crawlModeState">Off</span></button>
+      </div>
+    </div>
+
+    <div id="statusBanner" class="status-banner hidden"></div>
+
+    <section id="results" class="results"></section>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
